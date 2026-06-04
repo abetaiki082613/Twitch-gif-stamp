@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twitch GIF Stamp Maker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="GIFスタンプ作成">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Twitch Emote GIF Maker</p>
+            <h1>GIFスタンプ作成</h1>
+          </div>
+          <a id="downloadLink" class="download disabled" href="#" download="twitch-stamp.gif" aria-disabled="true">GIF保存</a>
+        </header>
+
+        <div class="layout">
+          <section class="panel controls" aria-label="編集パネル">
+            <label class="dropzone" for="imageInput">
+              <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+              <span class="dropIcon" aria-hidden="true">+</span>
+              <span class="dropTitle">イラスト画像をアップロード</span>
+              <span class="dropHint">PNG / JPG / WebP / GIF</span>
+            </label>
+
+            <div class="field">
+              <span class="label">動きパターン</span>
+              <div class="pattern-grid" id="patternGrid" role="radiogroup" aria-label="動きパターン">
+                <button class="pattern active" type="button" data-pattern="bounce" aria-pressed="true">バウンド</button>
+                <button class="pattern" type="button" data-pattern="shake" aria-pressed="false">ぷるぷる</button>
+                <button class="pattern" type="button" data-pattern="spin" aria-pressed="false">回転</button>
+                <button class="pattern" type="button" data-pattern="pulse" aria-pressed="false">ぽよん</button>
+                <button class="pattern" type="button" data-pattern="wave" aria-pressed="false">ゆらゆら</button>
+                <button class="pattern" type="button" data-pattern="pop" aria-pressed="false">ポップ</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="label">プロンプト指定</span>
+              <textarea id="promptInput" rows="4" placeholder="例: 左右に揺れて、最後に少し大きくなる"></textarea>
+            </label>
+
+            <div class="settings">
+              <label class="field">
+                <span class="label">サイズ</span>
+                <select id="sizeInput">
+                  <option value="112">112 x 112</option>
+                  <option value="56">56 x 56</option>
+                  <option value="28">28 x 28</option>
+                  <option value="160">160 x 160</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="label">速さ</span>
+                <input id="speedInput" type="range" min="40" max="160" value="80">
+              </label>
+            </div>
+
+            <div class="actions">
+              <button id="generateButton" class="primary" type="button">GIF生成</button>
+              <button id="clearButton" class="ghost" type="button">リセット</button>
+            </div>
+          </section>
+
+          <section class="preview-area" aria-label="プレビュー">
+            <div class="preview-stage">
+              <canvas id="previewCanvas" width="320" height="320" aria-label="アニメーションプレビュー"></canvas>
+              <div id="emptyState" class="empty-state">
+                <span>画像を入れるとプレビューします</span>
+              </div>
+            </div>
+
+            <div class="result-row">
+              <div>
+                <p class="metaLabel">生成結果</p>
+                <p id="statusText" class="status">待機中</p>
+              </div>
+              <img id="gifPreview" alt="生成したGIFプレビュー">
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
